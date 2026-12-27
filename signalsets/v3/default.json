@@ -52,6 +52,10 @@
   "signals": [
     {"id": "MG_UNLOCKED", "path": "Doors", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "yesno" }, "name": "Vehicle unlocked"}
   ]},
+{ "hdr": "750", "rax": "758", "dbg": true, "cmd": {"22": "B001"}, "freq": 5,
+  "signals": [
+    {"id": "MG_CABIN_SET_T", "path": "Climate", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "celsius" }, "name": "Cabin temperature setting"}
+  ]},
 { "hdr": "750", "rax": "758", "dbg": true, "cmd": {"22": "E00F"}, "freq": 10,
   "signals": [
     {"id": "MG_BLOWER",     "path": "Climate",  "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Blower speed"},
@@ -76,6 +80,48 @@
     {"id": "MG_ODO_V2",              "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer",                    "suggestedMetric": "odometer"},
     {"id": "MG_ODO_READING_RAW_CNT", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "scalar"     }, "name": "Odometer reading, raw count"}
   ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B001"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU01_MINVOLT_GEN1", "path": "Battery.Modules.01", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 01 minimum voltage"},
+    {"id": "MG_HVBAT_CMU01_MAXVOLT_GEN1", "path": "Battery.Modules.01", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 01 maximum voltage"},
+    {"id": "MG_HVBAT_CMU01_MINTEMP_GEN1", "path": "Battery.Modules.01", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 01 minimum temperature"},
+    {"id": "MG_HVBAT_CMU01_MAXTEMP_GEN1", "path": "Battery.Modules.01", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 01 maximum temperature"}
+  ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B009"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU02_MINVOLT_GEN1", "path": "Battery.Modules.02", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 02 minimum voltage"},
+    {"id": "MG_HVBAT_CMU02_MAXVOLT_GEN1", "path": "Battery.Modules.02", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 02 maximum voltage"},
+    {"id": "MG_HVBAT_CMU02_MINTEMP_GEN1", "path": "Battery.Modules.02", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 02 minimum temperature"},
+    {"id": "MG_HVBAT_CMU02_MAXTEMP_GEN1", "path": "Battery.Modules.02", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 02 maximum temperature"}
+  ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B011"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU03_MINVOLT_GEN1", "path": "Battery.Modules.03", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 03 minimum voltage"},
+    {"id": "MG_HVBAT_CMU03_MAXVOLT_GEN1", "path": "Battery.Modules.03", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 03 maximum voltage"},
+    {"id": "MG_HVBAT_CMU03_MINTEMP_GEN1", "path": "Battery.Modules.03", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 03 minimum temperature"},
+    {"id": "MG_HVBAT_CMU03_MAXTEMP_GEN1", "path": "Battery.Modules.03", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 03 maximum temperature"}
+  ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B019"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU04_MINVOLT_GEN1", "path": "Battery.Modules.04", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 04 minimum voltage"},
+    {"id": "MG_HVBAT_CMU04_MAXVOLT_GEN1", "path": "Battery.Modules.04", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 04 maximum voltage"},
+    {"id": "MG_HVBAT_CMU04_MINTEMP_GEN1", "path": "Battery.Modules.04", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 04 minimum temperature"},
+    {"id": "MG_HVBAT_CMU04_MAXTEMP_GEN1", "path": "Battery.Modules.04", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 04 maximum temperature"}
+  ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B021"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU05_MINVOLT_GEN1", "path": "Battery.Modules.05", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 05 minimum voltage"},
+    {"id": "MG_HVBAT_CMU05_MAXVOLT_GEN1", "path": "Battery.Modules.05", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 05 maximum voltage"},
+    {"id": "MG_HVBAT_CMU05_MINTEMP_GEN1", "path": "Battery.Modules.05", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 05 minimum temperature"},
+    {"id": "MG_HVBAT_CMU05_MAXTEMP_GEN1", "path": "Battery.Modules.05", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 05 maximum temperature"}
+  ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B029"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU06_MINVOLT_GEN1", "path": "Battery.Modules.06", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 06 minimum voltage"},
+    {"id": "MG_HVBAT_CMU06_MAXVOLT_GEN1", "path": "Battery.Modules.06", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 06 maximum voltage"},
+    {"id": "MG_HVBAT_CMU06_MINTEMP_GEN1", "path": "Battery.Modules.06", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 06 minimum temperature"},
+    {"id": "MG_HVBAT_CMU06_MAXTEMP_GEN1", "path": "Battery.Modules.06", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 06 maximum temperature"}
+  ]},
 { "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B041"}, "freq": 1,
   "signals": [
     {"id": "MG_HVBAT_BUS_VOLTAGE_GEN1", "path": "Battery.Internal", "fmt": { "len": 16, "max": 1000, "div": 4, "unit": "volts" }, "name": "HV battery bus voltage"}
@@ -86,7 +132,11 @@
   ]},
 { "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B043"}, "freq": 1,
   "signals": [
-    {"id": "MG_HBAT_C", "path": "Battery", "fmt": { "len": 16, "max": 638.375, "min": -1000, "div": 40, "add": -1000, "unit": "milliamps" }, "name": "High voltage battery current"}
+    {"id": "MG_HBAT_C", "path": "Battery", "fmt": { "len": 16, "max": 638.375, "min": -1000, "div": 40, "add": -1000, "unit": "amps" }, "name": "High voltage battery current"}
+  ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B045"}, "freq": 60,
+  "signals": [
+    {"id": "MG_HVBAT_RESISTANCE_GEN1", "path": "Battery.Internal", "fmt": { "len": 16, "max": 8191.5, "div": 2, "nullmax": 8191, "unit": "scalar" }, "name": "Battery internal resistance"}
   ]},
 { "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B046"}, "freq": 1,
   "signals": [
@@ -133,9 +183,49 @@
   "signals": [
     {"id": "MG_SOH", "path": "Battery", "fmt": { "len": 16, "max": 100, "div": 100, "unit": "percent" }, "name": "State of health", "suggestedMetric": "stateOfHealth"}
   ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B0A3"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU07_MINVOLT_GEN1", "path": "Battery.Modules.07", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 07 minimum voltage"},
+    {"id": "MG_HVBAT_CMU07_MAXVOLT_GEN1", "path": "Battery.Modules.07", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 07 maximum voltage"},
+    {"id": "MG_HVBAT_CMU07_MINTEMP_GEN1", "path": "Battery.Modules.07", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 07 minimum temperature"},
+    {"id": "MG_HVBAT_CMU07_MAXTEMP_GEN1", "path": "Battery.Modules.07", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 07 maximum temperature"}
+  ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B0AB"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU08_MINVOLT_GEN1", "path": "Battery.Modules.08", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 08 minimum voltage"},
+    {"id": "MG_HVBAT_CMU08_MAXVOLT_GEN1", "path": "Battery.Modules.08", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 08 maximum voltage"},
+    {"id": "MG_HVBAT_CMU08_MINTEMP_GEN1", "path": "Battery.Modules.08", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 08 minimum temperature"},
+    {"id": "MG_HVBAT_CMU08_MAXTEMP_GEN1", "path": "Battery.Modules.08", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 08 maximum temperature"}
+  ]},
+{ "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B0B3"}, "freq": 180,
+  "signals": [
+    {"id": "MG_HVBAT_CMU09_MINVOLT_GEN1", "path": "Battery.Modules.09", "fmt": {           "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 09 minimum voltage"},
+    {"id": "MG_HVBAT_CMU09_MAXVOLT_GEN1", "path": "Battery.Modules.09", "fmt": {"bix": 16, "len": 16, "max": 10,               "div": 2000, "add": 1,   "unit": "volts"   }, "name": "Battery module 09 maximum voltage"},
+    {"id": "MG_HVBAT_CMU09_MINTEMP_GEN1", "path": "Battery.Modules.09", "fmt": {"bix": 32, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 09 minimum temperature"},
+    {"id": "MG_HVBAT_CMU09_MAXTEMP_GEN1", "path": "Battery.Modules.09", "fmt": {"bix": 40, "len": 8,  "max": 87.5, "min": -40, "div": 2,    "add": -40, "unit": "celsius" }, "name": "Battery module 09 maximum temperature"}
+  ]},
 { "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B0CE"}, "freq": 10,
   "signals": [
     {"id": "MG_HVBAT_RANGE_RAW_GEN1", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "HV battery range count"}
+  ]},
+{ "hdr": "784", "rax": "78C", "dbg": true, "cmd": {"22": "B001"}, "freq": 5,
+  "signals": [
+    {"id": "MG_AC_CHG_A_GEN1", "path": "Battery.EVCC", "fmt": { "len": 16, "max": 6553.5,                "div": 10,                "unit": "amps" }, "name": "Charging current"},
+    {"id": "MG_AC_CHG_A",      "path": "Battery.EVCC", "fmt": { "len": 16, "max": 12697,  "min": -409.6, "div": 5,  "add": -409.6, "unit": "amps" }, "name": "Charging current"}
+  ]},
+{ "hdr": "784", "rax": "78C", "dbg": true, "cmd": {"22": "B003"}, "freq": 60,
+  "signals": [
+    {"id": "MG_AC_CHG_A_MAX_GEN1", "path": "Battery.EVCC", "fmt": { "len": 8, "max": 63.75,            "div": 4,  "unit": "amps" }, "name": "Charging current limit"},
+    {"id": "MG_AC_CHG_A_MAX",      "path": "Battery.EVCC", "fmt": { "len": 8, "max": 110,   "mul": 10, "div": 23, "unit": "amps" }, "name": "Charging current limit"}
+  ]},
+{ "hdr": "784", "rax": "78C", "dbg": true, "cmd": {"22": "B00F"}, "freq": 5,
+  "signals": [
+    {"id": "MG_AC_CHG_STATUS", "path": "Battery.EVCC", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Charging status code"}
+  ]},
+{ "hdr": "784", "rax": "78C", "dbg": true, "cmd": {"22": "B010"}, "freq": 5,
+  "signals": [
+    {"id": "MG_AC_CHG_V_GEN1", "path": "Battery.EVCC", "fmt": { "len": 16, "max": 675, "div": 97,                 "unit": "volts" }, "name": "Charging voltage"},
+    {"id": "MG_AC_CHG_V",      "path": "Battery.EVCC", "fmt": { "len": 16, "max": 704, "div": 93, "nullmax": 352, "unit": "volts" }, "name": "Charging voltage"}
   ]},
 { "hdr": "785", "dbg": true, "cmd": {"22": "B022"}, "freq": 1,
   "signals": [
@@ -264,16 +354,40 @@
   "signals": [
     {"id": "MG_HVBAT_RAW_SOC", "path": "Battery.Internal", "fmt": { "len": 16, "max": 100, "div": 10, "unit": "percent" }, "name": "HV battery raw charge", "description": "HV battery raw charge"}
   ]},
+{ "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B047"}, "freq": 10,
+  "signals": [
+    {"id": "MG_HVBAT_ERR", "path": "Battery.Internal", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Battery error code"}
+  ]},
 { "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B048"}, "freq": 1,
   "signals": [
     {"id": "MG_BMS_B048_RAW",   "path": "Battery",          "fmt": {          "len": 16, "max": 65535, "unit": "scalar" }, "name": "Battery module B048 raw value"},
     {"id": "MG_BMS_STATUS",     "path": "Battery.Internal", "fmt": {          "len": 8,  "max": 255,   "unit": "scalar" }, "name": "BMS Status"},
     {"id": "MG_HVBAT_CHARGING", "path": "Battery",          "fmt": {"bix": 7, "len": 1,  "max": 1,     "unit": "yesno"  }, "name": "HV battery is charging?",       "suggestedMetric": "isCharging"}
   ]},
+{ "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B049"}, "freq": 10,
+  "signals": [
+    {"id": "MG_HVBAT_RELAY_B", "path": "Battery.Internal", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Battery main relay B state"}
+  ]},
+{ "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B04A"}, "freq": 10,
+  "signals": [
+    {"id": "MG_HVBAT_RELAY_G", "path": "Battery.Internal", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Battery main relay G state"}
+  ]},
+{ "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B052"}, "freq": 10,
+  "signals": [
+    {"id": "MG_HVBAT_RELAY_P", "path": "Battery.Internal", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Battery main relay P state"}
+  ]},
 { "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B056"}, "freq": 60,
   "signals": [
     {"id": "MG_HVBAT_TEMP",   "path": "Battery", "fmt": { "len": 8,  "max": 87.5,  "div": 2, "add": -40, "unit": "celsius" }, "name": "HV battery temperature"},
     {"id": "MG_BMS_B056_RAW", "path": "Battery", "fmt": { "len": 16, "max": 65535,                       "unit": "scalar"  }, "name": "Battery module B056 raw value"}
+  ]},
+{ "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B058"}, "freq": 5,
+  "signals": [
+    {"id": "MG_HVBAT_CELL_V_MAX", "path": "Battery", "fmt": { "len": 16, "max": 65.53, "div": 1000, "unit": "volts" }, "name": "Highest cell voltage"}
+  ]},
+{ "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B059"}, "freq": 5,
+  "signals": [
+    {"id": "MG_HVBAT_CELL_V_MIN", "path": "Battery", "fmt": { "len": 16, "max": 65.53, "div": 1000, "unit": "volts" }, "name": "Lowest cell voltage"}
   ]},
 { "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B05C"}, "freq": 60,
   "signals": [
@@ -694,9 +808,9 @@
     {"id": "MG_DOOR_PASSENGER", "path": "Doors", "fmt": {"bix": 6, "len": 1, "max": 1, "unit": "yesno" }, "name": "Door open, passenger"},
     {"id": "MG_DOOR_DRIVER",    "path": "Doors", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "yesno" }, "name": "Door open, driver"}
   ]},
-{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "0112"}, "freq": 10,
+{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "0112"}, "freq": 5,
   "signals": [
-    {"id": "MG_12V_V", "path": "Electrical", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "volts" }, "name": "12V supply voltage", "suggestedMetric": "starterBatteryVoltage"}
+    {"id": "MG_12V_V", "path": "Electrical", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "volts" }, "name": "Low voltage supply voltage", "suggestedMetric": "starterBatteryVoltage"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B120"}, "freq": 1,
   "signals": [
@@ -704,9 +818,9 @@
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B18C"}, "freq": 5,
   "signals": [
-    {"id": "MG_IGN", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Ignition state"}
+    {"id": "MG_IGN", "path": "Electrical", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Ignition state"}
   ]},
-{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B309"}, "freq": 10,
+{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B309"}, "freq": 5,
   "signals": [
     {"id": "MG_MOTOR_COOLANT_T", "path": "Drivetrain", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Motor coolant temperature"}
   ]},
@@ -718,13 +832,13 @@
   "signals": [
     {"id": "MG_MOTOR_RPM", "path": "Drivetrain", "fmt": { "len": 16, "max": 32768, "min": -32767, "add": -32767, "unit": "rpm" }, "name": "Motor speed"}
   ]},
-{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B405"}, "freq": 10,
+{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B405"}, "freq": 5,
   "signals": [
     {"id": "MG_MOTOR_T", "path": "Drivetrain", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Motor temperature"}
   ]},
-{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B580"}, "freq": 10,
+{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B580"}, "freq": 5,
   "signals": [
-    {"id": "MG_DCDC_MODE", "path": "Electrical", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "DC/DC converter mode"}
+    {"id": "MG_DCDC_MODE", "path": "Electrical", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Converter mode"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B581"}, "freq": 5,
   "signals": [
@@ -732,35 +846,35 @@
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B582"}, "freq": 5,
   "signals": [
-    {"id": "MG_DCDC_IN_V", "path": "Electrical", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "DC/DC converter input voltage"}
+    {"id": "MG_DCDC_IN_V", "path": "Electrical", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "Converter input voltage"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B583"}, "freq": 5,
   "signals": [
-    {"id": "MG_DCDC_OUT_A", "path": "Electrical", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "amps" }, "name": "DC/DC converter output current"}
+    {"id": "MG_DCDC_OUT_A", "path": "Electrical", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "amps" }, "name": "Converter output current"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B584"}, "freq": 5,
   "signals": [
-    {"id": "MG_DCDC_OUT_V", "path": "Electrical", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "DC/DC converter output voltage"}
+    {"id": "MG_DCDC_OUT_V", "path": "Electrical", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "Converter output voltage"}
   ]},
-{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B587"}, "freq": 10,
+{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B587"}, "freq": 5,
   "signals": [
-    {"id": "MG_DCDC_T_VCU", "path": "Electrical", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "DC/DC converter temperature, vehicle control unit"}
+    {"id": "MG_DCDC_T_VCU", "path": "Electrical", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Converter temperature, vehicle control unit"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B703"}, "freq": 5,
   "signals": [
-    {"id": "MG_HV_CONTACTOR", "path": "Battery", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "yesno" }, "name": "HV contactor closed"}
+    {"id": "MG_HV_CONTACTOR", "path": "Battery", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "noyes" }, "name": "High voltage contactor closed"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B705"}, "freq": 5,
   "signals": [
-    {"id": "MG_HVBAT_V_VCU", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "HV battery voltage, vehicle control unit"}
+    {"id": "MG_HVBAT_V_VCU", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "High voltage battery voltage, vehicle control unit", "suggestedMetric": "tractionBatteryVoltage"}
   ]},
-{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B712"}, "freq": 10,
+{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B712"}, "freq": 5,
   "signals": [
     {"id": "MG_CHG_A_LIMIT", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "amps" }, "name": "Charge current limit"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B71B"}, "freq": 5,
   "signals": [
-    {"id": "MG_CHG_CONNECTED", "path": "Battery", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "yesno" }, "name": "Charger connected", "suggestedMetric": "pluggedIn"}
+    {"id": "MG_CHG_CONNECTED", "path": "Battery", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "noyes" }, "name": "Charger connected", "suggestedMetric": "pluggedIn"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "B900"}, "freq": 1,
   "signals": [
@@ -772,11 +886,11 @@
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "BA40"}, "freq": 5,
   "signals": [
-    {"id": "MG_PARK_BRAKE", "path": "Control", "fmt": { "len": 8, "max": 1, "unit": "yesno" }, "name": "Parking brake applied"}
+    {"id": "MG_PARK_BRAKE", "path": "Control", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Parking brake state"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "BB01"}, "freq": 5,
   "signals": [
-    {"id": "MG_AC_P", "path": "Climate", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "A/C power"}
+    {"id": "MG_AC_P", "path": "Climate", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Air conditioning power, raw"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "BB05"}, "freq": 5,
   "signals": [
@@ -788,7 +902,11 @@
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "BB91"}, "freq": 5,
   "signals": [
-    {"id": "MG_RAD_FAN", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Radiator fan state"}
+    {"id": "MG_RAD_FAN", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Radiator fan state"}
+  ]},
+{ "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "E101"}, "freq": 30,
+  "signals": [
+    {"id": "MG_ODO_VCU", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, vehicle control unit", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "B001"}, "freq": 180,
   "signals": [
@@ -866,9 +984,13 @@
   "signals": [
     {"id": "MG_HVBAT_RESISTANCE_V2", "path": "Battery.Internal", "fmt": { "len": 16, "max": 32767.5, "mul": 0.5, "unit": "scalar" }, "name": "HV battery internal resistance"}
   ]},
+{ "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B046"}, "freq": 5,
+  "signals": [
+    {"id": "MG_HVBAT_SOC", "path": "Battery", "fmt": { "len": 16, "max": 100.1, "div": 10, "nullmax": 100.1, "unit": "percent" }, "name": "High voltage battery charge", "suggestedMetric": "stateOfCharge"}
+  ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B047"}, "freq": 10,
   "signals": [
-    {"id": "MG_HVBAT_ERR", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery error code"}
+    {"id": "MG_HVBAT_ERR_V2", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Battery error code"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B048"}, "freq": 1,
   "signals": [
@@ -876,15 +998,15 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B049"}, "freq": 10,
   "signals": [
-    {"id": "MG_HVBAT_RELAY_B", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery main relay B state"}
+    {"id": "MG_HVBAT_RELAY_B_V2", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery main relay B state"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B04A"}, "freq": 10,
   "signals": [
-    {"id": "MG_HVBAT_RELAY_G", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery main relay G state"}
+    {"id": "MG_HVBAT_RELAY_G_V2", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery main relay G state"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B052"}, "freq": 10,
   "signals": [
-    {"id": "MG_HVBAT_RELAY_P", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery main relay P state"}
+    {"id": "MG_HVBAT_RELAY_P_V2", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery main relay P state"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B056"}, "freq": 60,
   "signals": [
@@ -892,11 +1014,11 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B058"}, "freq": 5,
   "signals": [
-    {"id": "MG_HVBAT_CELL_V_MAX", "path": "Battery", "fmt": { "len": 16, "max": 65.535, "div": 1000, "unit": "volts" }, "name": "Highest cell voltage"}
+    {"id": "MG_HVBAT_CELL_V_MAX_V2", "path": "Battery", "fmt": { "len": 16, "max": 65.535, "div": 1000, "unit": "volts" }, "name": "Highest cell voltage"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B059"}, "freq": 5,
   "signals": [
-    {"id": "MG_HVBAT_CELL_V_MIN", "path": "Battery", "fmt": { "len": 16, "max": 65.535, "div": 1000, "unit": "volts" }, "name": "Lowest cell voltage"}
+    {"id": "MG_HVBAT_CELL_V_MIN_V2", "path": "Battery", "fmt": { "len": 16, "max": 65.535, "div": 1000, "unit": "volts" }, "name": "Lowest cell voltage"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B05C"}, "freq": 60,
   "signals": [
