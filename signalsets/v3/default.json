@@ -149,7 +149,13 @@
 { "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B048"}, "freq": 1,
   "signals": [
     {"id": "MG_IS_CHARGING", "path": "Battery", "fmt": {"bix": 6, "len": 1, "max": 1, "unit": "yesno" }, "name": "Is charging",         "suggestedMetric": "isCharging"},
-    {"id": "MG_IS_DCFC",     "path": "Battery", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "yesno" }, "name": "Is DC fast charging"}
+    {"id": "MG_IS_DCFC",     "path": "Battery", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "yesno" }, "name": "Is DC fast charging"},
+    {"id": "MG_HVBAT_STATE", "path": "Battery", "name": "Battery state", "suggestedMetric": "isCharging", "fmt": {"len": 8, "map": {
+          "1": { "description": "Standby",        "value": "STANDBY" },
+          "3": { "description": "On",             "value": "ON" },
+          "6": { "description": "Charging on AC", "value": "CHARGING_AC" }
+        }}
+    }
   ]},
 { "hdr": "781", "rax": "789", "dbg": true, "cmd": {"22": "B049"}, "freq": 10,
   "signals": [
@@ -279,8 +285,8 @@
   ]},
 { "hdr": "7DF", "rax": "7EC", "dbg": true, "cmd": {"22": "B003"}, "freq": 180,
   "signals": [
-    {"id": "MG_EVCC_MAX_CURRENT", "path": "Battery.EVCC", "fmt": { "len": 8,  "max": 110.869565, "mul": 0.434782609, "unit": "amps"   }, "name": "Max current"},
-    {"id": "MG_ECM_B003_RAW",     "path": "ECU",          "fmt": { "len": 16, "max": 65535,                          "unit": "scalar" }, "name": "Engine module B003 raw value"}
+    {"id": "MG_EVCC_MAX_CURRENT", "path": "Battery.EVCC", "fmt": { "len": 8,  "max": 110.8696, "mul": 0.434782609, "unit": "amps"   }, "name": "Max current"},
+    {"id": "MG_ECM_B003_RAW",     "path": "ECU",          "fmt": { "len": 16, "max": 65535,                        "unit": "scalar" }, "name": "Engine module B003 raw value"}
   ]},
 { "hdr": "7DF", "rax": "7EC", "dbg": true, "cmd": {"22": "B00F"}, "freq": 4,
   "signals": [
@@ -288,8 +294,8 @@
   ]},
 { "hdr": "7DF", "rax": "7EC", "dbg": true, "cmd": {"22": "B010"}, "freq": 4,
   "signals": [
-    {"id": "MG_EVCC_VOLTAGE", "path": "Battery.EVCC", "fmt": { "len": 16, "max": 675.618556, "div": 97, "unit": "volts"  }, "name": "Voltage"},
-    {"id": "MG_ECM_B010_RAW", "path": "ECU",          "fmt": { "len": 8,  "max": 255,                   "unit": "scalar" }, "name": "Engine module B010 raw value"}
+    {"id": "MG_EVCC_VOLTAGE", "path": "Battery.EVCC", "fmt": { "len": 16, "max": 675.6186, "div": 97, "unit": "volts"  }, "name": "Voltage"},
+    {"id": "MG_ECM_B010_RAW", "path": "ECU",          "fmt": { "len": 8,  "max": 255,                 "unit": "scalar" }, "name": "Engine module B010 raw value"}
   ]},
 { "hdr": "7DF", "rax": "7ED", "dbg": true, "cmd": {"22": "B009"}, "freq": 180,
   "signals": [
@@ -898,7 +904,7 @@
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "BB06"}, "freq": 5,
   "signals": [
-    {"id": "MG_HOOD", "path": "Doors", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "yesno" }, "name": "Hood open"}
+    {"id": "MG_HOOD", "path": "Doors", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "noyes" }, "name": "Hood open"}
   ]},
 { "hdr": "7E3", "rax": "7EB", "dbg": true, "cmd": {"22": "BB91"}, "freq": 5,
   "signals": [
@@ -914,8 +920,8 @@
   ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "B003"}, "freq": 180,
   "signals": [
-    {"id": "MG_EVCC_MAX_CURRENT_7E4", "path": "Battery.EVCC", "fmt": { "len": 8, "max": 110.8695,   "mul": 0.434782609, "unit": "amps" }, "name": "Max current"},
-    {"id": "MG_EVCC_MAX_CURRENT_V2",  "path": "Battery.EVCC", "fmt": { "len": 8, "max": 110.869565, "mul": 0.434782609, "unit": "amps" }, "name": "Max Current"}
+    {"id": "MG_EVCC_MAX_CURRENT_7E4", "path": "Battery.EVCC", "fmt": { "len": 8, "max": 110.8695, "mul": 0.434782609, "unit": "amps" }, "name": "Max current"},
+    {"id": "MG_EVCC_MAX_CURRENT_V2",  "path": "Battery.EVCC", "fmt": { "len": 8, "max": 110.8696, "mul": 0.434782609, "unit": "amps" }, "name": "Max Current"}
   ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "B00F"}, "freq": 4,
   "signals": [
@@ -923,8 +929,8 @@
   ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "B010"}, "freq": 4,
   "signals": [
-    {"id": "MG_EVCC_VOLTAGE_7E4", "path": "Battery.EVCC", "fmt": { "len": 16, "max": 675.6185,                        "div": 97, "unit": "volts" }, "name": "Voltage"},
-    {"id": "MG_EVCC_VOLTAGE_V2",  "path": "Battery.EVCC", "fmt": { "len": 16, "max": 675.618553, "mul": 0.0103092783,            "unit": "volts" }, "name": "Voltage"}
+    {"id": "MG_EVCC_VOLTAGE_7E4", "path": "Battery.EVCC", "fmt": { "len": 16, "max": 675.6185,                      "div": 97, "unit": "volts" }, "name": "Voltage"},
+    {"id": "MG_EVCC_VOLTAGE_V2",  "path": "Battery.EVCC", "fmt": { "len": 16, "max": 675.6186, "mul": 0.0103092783,            "unit": "volts" }, "name": "Voltage"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B001"}, "freq": 180,
   "signals": [
@@ -994,7 +1000,12 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B048"}, "freq": 1,
   "signals": [
-    {"id": "MG_HVBAT_CHARGING_V2", "path": "Battery", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "scalar" }, "name": "HV battery is charging?"}
+    {"id": "MG_HVBAT_STATE_7E5", "path": "Battery", "name": "Battery state", "suggestedMetric": "isCharging", "fmt": {"len": 8, "map": {
+          "1": { "description": "Standby",        "value": "STANDBY" },
+          "3": { "description": "On",             "value": "ON" },
+          "6": { "description": "Charging on AC", "value": "CHARGING_AC" }
+        }}
+    }
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "B049"}, "freq": 10,
   "signals": [
